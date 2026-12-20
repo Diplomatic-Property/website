@@ -1,0 +1,100 @@
+/* Colors from Larry's logo: roof red and lettering blue (toned down for text). */
+:root {
+  --red: #9b0a0f;
+  --blue: #1428c8;
+  --ink: #1d2230;
+  --muted: #5a6172;
+  --band: #f3f5f9;
+  --line: #dde2ea;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--blue); }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .6em; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); color: var(--red); }
+h3 { font-size: 1.15rem; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+section { padding: 56px 0; }
+.band { background: var(--band); }
+.center { text-align: center; }
+.two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+.two img { border-radius: 10px; }
+.small { font-size: .85rem; color: var(--muted); }
+
+.topbar { background: var(--ink); font-size: .9rem; }
+.topbar .wrap { display: flex; gap: 22px; flex-wrap: wrap; padding-top: 6px; padding-bottom: 6px; }
+.topbar a { color: #fff; text-decoration: none; }
+.topbar .portal { margin-left: auto; }
+
+header.site { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fff; z-index: 10; }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.logo img { width: 220px; display: block; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
+nav a { color: var(--ink); text-decoration: none; font-weight: 600; padding: 4px 0; }
+nav a[aria-current] { color: var(--red); border-bottom: 2px solid var(--red); }
+
+.btn {
+  display: inline-block; background: var(--red); color: #fff !important; text-decoration: none;
+  font-weight: 600; padding: 11px 22px; border-radius: 6px; border: 2px solid var(--red); margin: 4px 6px 4px 0;
+}
+.btn:hover { background: #7a080c; }
+.btn.alt { background: #fff; color: var(--red) !important; }
+.btn.alt:hover { background: #fbeeee; }
+nav .btn { padding: 7px 16px; }
+
+.hero { background: linear-gradient(180deg, #fff 0%, var(--band) 100%); }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.hero img { border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+.pagehead { background: var(--ink); color: #fff; padding: 40px 0; }
+.pagehead h1 { margin: 0; }
+.pagehead a { color: #fff; }
+
+ul { padding-left: 1.2em; }
+li { margin: .35em 0; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+.card {
+  display: block; padding: 22px; border: 1px solid var(--line); border-top: 4px solid var(--red); border-radius: 8px;
+  color: var(--ink); text-decoration: none; background: #fff;
+}
+.card:hover { box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.card p { color: var(--muted); margin: 0; font-size: .95rem; }
+
+.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+blockquote { margin: 0; background: #fff; padding: 24px; border-left: 4px solid var(--blue); border-radius: 6px; }
+blockquote footer { font-weight: 600; color: var(--muted); margin-top: .6em; }
+
+.partners .logos { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+.partners img { width: 140px; }
+
+.reasons { list-style: none; counter-reset: r; padding: 0; max-width: 820px; }
+.reasons li { counter-increment: r; position: relative; padding-left: 70px; margin-bottom: 30px; }
+.reasons li::before {
+  content: counter(r, decimal-leading-zero); position: absolute; left: 0; top: 0;
+  font-size: 2rem; font-weight: 800; color: var(--blue);
+}
+.reasons h2 { font-size: 1.2rem; }
+
+.contact { background: var(--red); color: #fff; text-align: center; }
+.contact h2 { color: #fff; }
+.contact .btn { background: #fff; color: var(--red) !important; border-color: #fff; }
+.contact .btn.alt { background: transparent; color: #fff !important; }
+
+footer { background: var(--ink); color: #c9cfdb; padding: 30px 0; }
+footer a { color: #fff; }
+footer .small { color: #9aa3b5; }
+blockquote footer { background: none; padding: 0; }
+
+@media (max-width: 800px) {
+  .two, .hero .wrap, .quotes { grid-template-columns: 1fr; }
+  .topbar .portal { margin-left: 0; }
+  header.site { position: static; }
+}
