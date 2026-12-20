@@ -1,6 +1,6 @@
 # Diplomatic Real Estate and Property Management Services: website
 
-This repository is the website at https://www.diplomaticrepmservices.com. GitHub Pages publishes it: every change saved
+This repository is the website at https://diplomaticrepmservices.com (www. redirects there). GitHub Pages publishes it: every change saved
 (committed) to the `main` branch is live within a minute or two. There is no build step and no server to look after.
 
 ## How to make a change
